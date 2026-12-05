@@ -1,0 +1,36 @@
+========================================================================
+SUJET DE TP BLANC (SIMULATION EXAMEN GIT & GITHUB - ESGI 3SRC)
+========================================================================
+Ressource fournie par le professeur : projet_prof.zip (index.html, script.js, style.css)
+
+OBJECTIFS DU TP (en groupe de 2 ou 3) :
+
+1. MISE EN PLACE DU DEPOT COMMUN
+   - Un membre du groupe dezippe projet_prof.zip, initialise Git (git init),
+     fait le premier commit sur main et pousse le projet sur un nouveau depot GitHub.
+   - Il ajoute ses coequipiers en Collaborators (Settings -> Collaborators).
+   - Les autres membres du groupe recuperent le depot avec "git clone".
+
+2. PROTECTION DE LA BRANCHE PRINCIPALE (si demande dans le sujet)
+   - Interdire les push directs sur main via un Ruleset ("Require a pull request before merging").
+
+3. TICKET 1 (Branche + Modification + Push + Pull Request)
+   - Creer une branche "feature/mise-a-jour-titre" depuis main.
+   - Modifier le titre dans index.html.
+   - Commiter et pousser la branche ("git push -u origin feature/mise-a-jour-titre").
+   - Ouvrir une Pull Request sur GitHub vers main.
+   - Faire relire/valider la PR par un collegue et fusionner (Merge pull request).
+
+4. TICKET 2 (Pipeline CI/CD avec Variable + Pull Request)
+   - Se remettre sur main et faire "git pull" pour recuperer le travail de l'equipe.
+   - Creer une variable sur GitHub :
+     Settings -> Secrets and variables -> Actions -> Variables -> ex: GROUPE = 3SRC4.
+   - Creer une branche "ci/pipeline-variables".
+   - Creer le fichier ".github/workflows/pipeline.yml" qui s'execute sur push/PR vers main,
+     charge la variable via env: et l'affiche avec $NOM_VAR dans run:.
+   - Commiter, pousser ("git push"), ouvrir une Pull Request et fusionner.
+   - Verifier dans l'onglet "Actions" que le pipeline est vert.
+
+5. SYNCHRONISATION FINALE
+   - Revenir sur main ("git switch main") et recuperer les nouveautes ("git pull").
+========================================================================
