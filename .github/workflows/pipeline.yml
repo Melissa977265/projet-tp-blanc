@@ -1,0 +1,24 @@
+name: Pipeline TP Blanc
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verifier-et-afficher:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Utiliser les variables
+        env:
+          MON_ENV: "production"
+          MON_GROUPE: ${{ vars.GROUPE }}
+          MA_CLE: ${{ secrets.CLE_API }}
+        run: |
+          echo "Environnement (YAML) : $MON_ENV"
+          echo "Groupe (Variable GitHub) : $MON_GROUPE"
+          echo "Secret (masque) : $MA_CLE"
+          ls -la
